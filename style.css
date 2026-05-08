@@ -1,0 +1,124 @@
+:root {
+  --bg: #fefbf6;
+  --text: #333;
+  --primary: #1a5e4c;
+  --accent: #e2b15b;
+  --sidebar-bg: #f5efe0;
+  --modal-bg: rgba(0,0,0,0.4);
+  --border: #ddd;
+  --highlight: #e6f4e6;
+}
+
+body.dark {
+  --bg: #121212;
+  --text: #eee;
+  --primary: #4db6ac;
+  --accent: #ffb74d;
+  --sidebar-bg: #1e1e1e;
+  --border: #333;
+  --highlight: #2c4a2c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Amiri', serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 15px;
+  background: var(--primary);
+  color: white;
+  position: fixed;
+  top: 0; left: 0; right: 0; z-index: 100;
+  height: 50px;
+}
+
+.app-header button {
+  background: none; border: none; color: white; font-size: 20px; cursor: pointer;
+}
+
+/* Боковая панель */
+.sidebar {
+  position: fixed; top: 50px; left: 0; bottom: 60px;
+  width: 260px; background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+  z-index: 99;
+}
+.sidebar.open { transform: translateX(0); }
+
+#surah-filter { width: 100%; padding: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+#surah-list { list-style: none; padding: 0; }
+#surah-list li {
+  padding: 10px 15px; cursor: pointer; border-bottom: 1px solid var(--border);
+}
+#surah-list li:hover { background: var(--highlight); }
+#surah-list li.active { background: var(--primary); color: white; }
+
+/* Контент */
+.content {
+  margin: 50px 10px 80px;
+  padding: 15px;
+  max-width: 800px;
+  margin-left: auto; margin-right: auto;
+}
+@media (min-width: 768px) {
+  .sidebar { transform: translateX(0); }
+  .content { margin-left: 280px; }
+}
+
+.surah-header { text-align: center; margin-bottom: 20px; }
+.surah-name-arabic { font-size: 2em; }
+.ayah {
+  font-size: 1.5em; line-height: 2;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  text-align: right; direction: rtl;
+  transition: background 0.2s;
+}
+.ayah.active { background: var(--highlight); }
+.ayah-number {
+  display: inline-block; width: 30px; height: 30px;
+  background: var(--accent); color: white; border-radius: 50%;
+  text-align: center; line-height: 30px; font-size: 0.8em; margin-left: 10px;
+  float: left;
+}
+.translation {
+  font-size: 0.9em; text-align: left; direction: ltr;
+  color: #666; margin-top: 5px;
+}
+.dark .translation { color: #aaa; }
+
+/* Аудио */
+.audio-player {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--primary); color: white; padding: 10px;
+  display: flex; align-items: center; gap: 10px; z-index: 100;
+}
+.audio-player.hidden { display: none; }
+.audio-player button { background: none; border: none; color: white; font-size: 18px; cursor: pointer; }
+.progress-container { flex-grow: 1; display: flex; align-items: center; gap: 5px; }
+#seek-bar { flex-grow: 1; }
+
+/* Модальное окно поиска */
+.modal {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--modal-bg); display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+}
+.modal.hidden { display: none; }
+.modal-content {
+  background: var(--bg); padding: 20px; border-radius: 10px; width: 90%; max-width: 600px;
+  max-height: 80vh; overflow-y: auto; position: relative;
+}
+#search-close { position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 18px; cursor: pointer; }
+#search-input { width: 100%; padding: 10px; font-size: 1.2em; margin-bottom: 15px; }
+#search-results .ayah { border: none; }

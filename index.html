@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Коран онлайн</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <!-- шрифт -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1a5e4c">
+  <!-- ВАЖНО: укажите имя вашего репозитория -->
+  <base href="/quran-app/">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <button id="menu-toggle">☰</button>
+      <h1>Коран</h1>
+      <div class="header-actions">
+        <button id="search-toggle">🔍</button>
+        <button id="theme-toggle">🌓</button>
+        <button id="bookmarks-toggle">⭐</button>
+      </div>
+    </header>
+
+    <!-- Боковая панель -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="surah-filter" placeholder="Поиск суры...">
+      </div>
+      <ul id="surah-list"></ul>
+    </aside>
+
+    <!-- Главный контент -->
+    <main id="content" class="content">
+      <div id="surah-header" class="surah-header hidden">
+        <h2 id="surah-name"></h2>
+        <p id="surah-info"></p>
+      </div>
+      <div id="ayahs-container" class="ayahs-container"></div>
+    </main>
+
+    <!-- Поиск -->
+    <div id="search-modal" class="modal hidden">
+      <div class="modal-content">
+        <input type="text" id="search-input" placeholder="Поиск по аятам...">
+        <div id="search-results"></div>
+        <button id="search-close">✕</button>
+      </div>
+    </div>
+
+    <!-- Аудио плеер -->
+    <footer id="audio-player" class="audio-player hidden">
+      <audio id="audio" preload="none"></audio>
+      <button id="play-btn">▶</button>
+      <div class="progress-container">
+        <span id="current-time">0:00</span>
+        <input type="range" id="seek-bar" value="0" step="0.1">
+        <span id="duration">0:00</span>
+      </div>
+      <select id="reciter-select">
+        <option value="ar.alafasy">Мишари Рашид</option>
+        <option value="ar.abdurrahmaansudais">Абдуррахман Судайс</option>
+      </select>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
